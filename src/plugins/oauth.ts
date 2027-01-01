@@ -23,5 +23,7 @@ export const googleOAuthPlugin = fp(async (app) => {
     scope:       ['email', 'profile'],
     startRedirectPath: '/api/auth/google',
     callbackUri:       config.google.callbackUrl,
+    // Google muestra siempre el selector de cuentas, aunque haya una sola sesión activa
+    callbackUriParams: { prompt: 'select_account' },
   });
 });

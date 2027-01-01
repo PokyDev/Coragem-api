@@ -48,6 +48,7 @@ export async function patternRoutes(app: FastifyInstance): Promise<void> {
         max:         5,
         timeWindow:  '15 minutes',
         errorResponseBuilder: (_req, context) => ({
+          statusCode: 429, // sin esto Fastify responde 500
           error: 'Demasiados intentos fallidos',
           retryAfter: Math.ceil(context.ttl / 1000),
         }),
